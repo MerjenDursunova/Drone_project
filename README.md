@@ -159,8 +159,4 @@ http://localhost:8000/index.html
 - Add persistence export/import for modifications.
 - Improve fallback browser visualization with interactive 3D controls.
 
----
 
-## License
-
-Add your preferred open source license here, such as `MIT`, `Apache-2.0`, or `GPL-3.0`.
