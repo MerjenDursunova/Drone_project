@@ -1,0 +1,365 @@
+================================================================================
+AI-DRIVEN DRONE CONTROL SYSTEM - DEMO COMMANDS
+================================================================================
+
+Copy and paste these commands into the chat interface to test the system.
+Press Enter after each command to execute.
+
+================================================================================
+SECTION 1: BASIC COMMANDS
+================================================================================
+
+# List all existing drones
+list all drones
+
+# Get status of drone 1
+status drone 1
+
+# Get status of drone 2
+status drone 2
+
+================================================================================
+SECTION 2: SPAWNING NEW DRONES
+================================================================================
+
+# Spawn a basic drone at origin
+spawn drone at 0,0,0
+
+# Spawn a drone at specific coordinates
+spawn drone at 50,50,25
+
+# Spawn a drone with low battery
+spawn drone at 100,100,30 battery 35
+
+# Spawn a drone with custom detection range
+spawn drone at 75,80,20 detection range 80
+
+# Spawn a fully configured drone
+spawn drone at 120,90,40 battery 95 swarm 2 task 3 detection 75 signal 4
+
+================================================================================
+SECTION 3: MODIFYING DRONE PARAMETERS
+================================================================================
+
+# Set battery level
+set drone 5 battery to 75%
+
+# Change detection range
+set drone 5 detection range to 60
+
+# Set signal intensity
+set drone 5 signal intensity to 3
+
+# Increase detection to maximum
+set drone 6 detection to maximum
+
+================================================================================
+SECTION 4: POSITIONING AND MOVEMENT
+================================================================================
+
+# Move drone to new position
+move drone 5 to 150,120,50
+
+# Relocate drone to origin
+move drone 6 to 0,0,0
+
+# Set precise coordinates
+set drone 7 position 200,150,80
+
+# Set velocity vector
+set drone 5 velocity 2.5,1.8,1.2
+
+================================================================================
+SECTION 5: SWARM ORGANIZATION
+================================================================================
+
+# Assign drone to swarm 1
+assign drone 5 to swarm 1
+
+# Assign drone to swarm 2
+assign drone 6 to swarm 2
+
+# Move drone to swarm 3
+move drone 7 to swarm 3
+
+# Remove drone from swarm
+assign drone 8 to swarm -1
+
+================================================================================
+SECTION 6: TASK MANAGEMENT
+================================================================================
+
+# Assign task to drone
+assign task 1 to drone 5
+
+# Set task directly
+set drone 6 task 2
+
+# Give drone a specific task
+give drone 7 task 3
+
+# Clear drone task
+assign drone 5 task -1
+
+================================================================================
+SECTION 7: STATE CHANGES
+================================================================================
+
+# Set drone to hovering
+set drone 5 state to Hovering
+
+# Change to attacking mode
+change drone 6 state Attacking
+
+# Set to returning state
+set drone 7 state Returning
+
+# Other states to try:
+# - Taking Off
+# - Passing By
+# - Entering Swarm
+# - Parachute Deployment
+# - Descending
+
+================================================================================
+SECTION 8: COMPLEX SCENARIOS
+================================================================================
+
+# SCENARIO A: Quick Response Team
+spawn drone at 10,10,5 battery 100 detection 100 signal 5
+assign drone 5 to swarm 1
+set drone 5 task 1
+set drone 5 state Hovering
+
+# SCENARIO B: Search Pattern
+spawn drone at 0,0,10
+spawn drone at 20,0,10
+spawn drone at 40,0,10
+assign drone 6 to swarm 2
+assign drone 7 to swarm 2
+assign drone 8 to swarm 2
+
+# SCENARIO C: Emergency Recall
+set drone 1 battery to 15%
+set drone 1 state Returning
+move drone 1 to 0,0,0
+set drone 1 detection to 30
+
+# SCENARIO D: Formation Change
+assign drone 5 to swarm 3
+assign drone 6 to swarm 3
+move drone 5 to 50,50,20
+move drone 6 to 60,50,20
+set drone 5 state Hovering
+set drone 6 state Hovering
+
+================================================================================
+SECTION 9: FLEET MANAGEMENT
+================================================================================
+
+# Create a 4-drone squadron
+spawn drone at 100,100,30 battery 100 swarm 4 task 1
+spawn drone at 110,100,30 battery 100 swarm 4 task 1
+spawn drone at 100,110,30 battery 100 swarm 4 task 1
+spawn drone at 110,110,30 battery 100 swarm 4 task 1
+
+# Assign all to attack formation
+set drone 5 state Entering Swarm
+set drone 6 state Entering Swarm
+set drone 7 state Entering Swarm
+set drone 8 state Entering Swarm
+
+# Move to target area
+move drone 5 to 200,200,50
+move drone 6 to 210,200,50
+move drone 7 to 200,210,50
+move drone 8 to 210,210,50
+
+# Switch to attack mode
+set drone 5 state Attacking
+set drone 6 state Attacking
+set drone 7 state Attacking
+set drone 8 state Attacking
+
+================================================================================
+SECTION 10: CLEANUP AND REMOVAL
+================================================================================
+
+# Remove specific drone
+despawn drone 5
+
+# Delete multiple drones (run one at a time)
+delete drone 6
+remove drone 7
+destroy drone 8
+
+# Check remaining drones
+list all drones
+
+================================================================================
+SECTION 11: ADVANCED TESTING
+================================================================================
+
+# Test battery drain scenario
+spawn drone at 50,50,20 battery 100
+set drone 9 battery to 80
+set drone 9 battery to 60
+set drone 9 battery to 40
+set drone 9 battery to 20
+set drone 9 state Returning
+
+# Test swarm reorganization
+spawn drone at 30,30,15 swarm 1
+spawn drone at 40,30,15 swarm 1
+spawn drone at 30,40,15 swarm 1
+move drone 10 to swarm 2
+move drone 11 to swarm 2
+move drone 12 to swarm 2
+
+# Test rapid position changes
+move drone 10 to 10,10,10
+move drone 10 to 50,50,20
+move drone 10 to 100,100,40
+move drone 10 to 150,150,60
+
+================================================================================
+SECTION 12: MONITORING AND DIAGNOSTICS
+================================================================================
+
+# Check all drones
+list all drones
+
+# Check individual drone details
+status drone 1
+status drone 2
+status drone 3
+status drone 4
+
+# Check any spawned drones
+status drone 5
+status drone 6
+
+================================================================================
+SECTION 13: CREATIVE FORMATIONS
+================================================================================
+
+# Create a diamond formation
+spawn drone at 0,0,20
+spawn drone at 10,5,20
+spawn drone at 0,10,20
+spawn drone at -10,5,20
+
+# Create a vertical stack
+spawn drone at 50,50,10
+spawn drone at 50,50,20
+spawn drone at 50,50,30
+spawn drone at 50,50,40
+
+# Create a circle (approximate)
+spawn drone at 100,100,25
+spawn drone at 110,105,25
+spawn drone at 115,115,25
+spawn drone at 110,125,25
+spawn drone at 100,130,25
+spawn drone at 90,125,25
+spawn drone at 85,115,25
+spawn drone at 90,105,25
+
+================================================================================
+SECTION 14: STRESS TESTING
+================================================================================
+
+# Rapid spawning test (run sequentially)
+spawn drone at 10,10,10
+spawn drone at 20,10,10
+spawn drone at 30,10,10
+spawn drone at 40,10,10
+spawn drone at 50,10,10
+
+# Mass parameter update
+set drone 5 battery to 50
+set drone 6 battery to 50
+set drone 7 battery to 50
+set drone 8 battery to 50
+set drone 9 battery to 50
+
+# Mass swarm assignment
+assign drone 5 to swarm 5
+assign drone 6 to swarm 5
+assign drone 7 to swarm 5
+assign drone 8 to swarm 5
+assign drone 9 to swarm 5
+
+================================================================================
+SECTION 15: EDGE CASES
+================================================================================
+
+# Minimum battery
+set drone 1 battery to 0%
+
+# Maximum detection
+set drone 2 detection range to 1000
+
+# Maximum signal
+set drone 3 signal intensity to 5
+
+# Remove from all assignments
+assign drone 4 to swarm -1
+assign drone 4 task -1
+
+================================================================================
+QUICK REFERENCE COMMANDS
+================================================================================
+
+SPAWN:      spawn drone at X,Y,Z [battery N] [swarm N] [task N]
+DESPAWN:    despawn drone N
+BATTERY:    set drone N battery to N%
+DETECTION:  set drone N detection range to N
+POSITION:   move drone N to X,Y,Z
+VELOCITY:   set drone N velocity X,Y,Z
+SWARM:      assign drone N to swarm N
+TASK:       assign drone N task N
+STATE:      set drone N state to STATE
+SIGNAL:     set drone N signal intensity to N
+LIST:       list all drones
+STATUS:     status drone N
+
+================================================================================
+STATES AVAILABLE
+================================================================================
+
+- Taking Off
+- Hovering
+- Passing By
+- Entering Swarm
+- Attacking
+- Returning
+- Parachute Deployment
+- Descending
+
+================================================================================
+PARAMETER RANGES
+================================================================================
+
+Battery:         0 - 100%
+Detection Range: 0 - 1000 units
+Signal Intensity: 1 - 5 levels
+Swarm ID:        -1 (none) to 100
+Task ID:         -1 (none) to 100
+Maximum Drones:  100
+
+================================================================================
+TIPS FOR SUCCESS
+================================================================================
+
+1. Start with "list all drones" to see existing drones (1-4 from CSV)
+2. New spawned drones start from ID 5
+3. Wait 1-2 seconds between commands for visualization to update
+4. Check console (F12) for detailed logs
+5. Use "status drone N" to verify changes
+6. Commands are case-insensitive
+7. You can use natural variations: "set", "change", "update" all work
+
+================================================================================
+HAVE FUN COMMANDING YOUR DRONE FLEET!
+================================================================================

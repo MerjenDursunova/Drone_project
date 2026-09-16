@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CSV Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #1a1a1a;
+            color: #fff;
+        }
+        .result {
+            background: #2a2a2a;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border: 1px solid #444;
+        }
+        button {
+            background: #4fc3f7;
+            color: #000;
+            border: none;
+            padding: 10px 20px;
+            cursor: pointer;
+            border-radius: 4px;
+            margin: 5px;
+        }
+        button:hover {
+            background: #29b6f6;
+        }
+        pre {
+            background: #0f0f0f;
+            padding: 10px;
+            border-radius: 4px;
+            overflow: auto;
+            max-height: 400px;
+        }
+    </style>
+</head>
+<body>
+    <h1>CSV Loading Test</h1>
+    
+    <div class="result" id="status">Status: Not loaded</div>
+    
+    <button onclick="testLoadCSV()">Load CSV</button>
+    <button onclick="testDrone1TP2()">Test: Drone 1 at TP2</button>
+    <button onclick="testAllData()">Show All Data</button>
+    
+    <div class="result">
+        <h3>Results:</h3>
+        <pre id="results"></pre>
+    </div>
+
+    <script>
+        class CSVDataManager {
+            constructor() {
+                this.droneData = null;
+                this.isLoaded = false;
+                this.csvFileName = 'drones1.csv';
+            }
+
+            async loadCSVData() {
+                try {
+                    console.log('Loading drone data from CSV:', this.csvFileName);
+                    const response = await fetch(this.csvFileName);
+
+                    if (!response.ok) {
+                        throw new Error(`Failed to load CSV: ${response.status}`);
+                    }
+
+                    const csvText = await response.text();
+                    console.log('CSV text length:', csvText.length);
+                    console.log('CSV text preview:', csvText.substring(0, 200));
+                    
+                    this.droneData = this.parseCSV(csvText);
+                    this.isLoaded = true;
+
+                    console.log('CSV data loaded successfully. Records:', this.droneData.length);
+                    return this.droneData;
+
+                } catch (error) {
+                    console.error('Error loading CSV data:', error);
+                    this.isLoaded = false;
+                    return null;
+                }
+            }
+
+            parseCSV(csvText) {
+                const lines = csvText.split('\n').filter(line => line.trim() !== '');
+                const headers = lines[0].split(',').map(header => header.trim());
+
+                const data = [];
+
+                for (let i = 1; i < lines.length; i++) {
+                    const values = this.parseCSVLine(lines[i]);
+                    const entry = {};
+
+                    headers.forEach((header, index) => {
+                        if (index < values.length) {
+                            let value = values[index].trim();
+
+                            if (this.isNumeric(value)) {
+                                value = parseFloat(value);
+                            }
+                            else if (value.toLowerCase() === 'yes') {
+                                value = true;
+                            }
+                            else if (value.toLowerCase() === 'no') {
+                                value = false;
+                            }
+
+                            entry[header] = value;
+                        }
+                    });
+
+                    data.push(entry);
+                }
+
+                return data;
+            }
+
+            parseCSVLine(line) {
+                const result = [];
+                let current = '';
+                let inQuotes = false;
+
+                for (let i = 0; i < line.length; i++) {
+                    const char = line[i];
+
+                    if (char === '"') {
+                        inQuotes = !inQuotes;
+                    } else if (char === ',' && !inQuotes) {
+                        result.push(current);
+                        current = '';
+                    } else {
+                        current += char;
+                    }
+                }
+
+                result.push(current);
+                return result;
+            }
+
+            isNumeric(value) {
+                return !isNaN(value) && !isNaN(parseFloat(value));
+            }
+
+            getDroneDataAtTimepoint(droneId, timepoint) {
+                if (!this.isLoaded) return null;
+                const targetTimepoint = `TP${timepoint}`;
+                return this.droneData.find(entry =>
+                    entry.DroneID === droneId && entry.TimePoint === targetTimepoint
+                );
+            }
+
+            getDroneBattery(droneId, timepoint) {
+                const data = this.getDroneDataAtTimepoint(droneId, timepoint);
+                return data ? data['Battery Percentage'] : null;
+            }
+        }
+
+        let csvManager = new CSVDataManager();
+
+        async function testLoadCSV() {
+            const statusDiv = document.getElementById('status');
+            const resultsDiv = document.getElementById('results');
+            
+            statusDiv.textContent = 'Status: Loading...';
+            resultsDiv.textContent = 'Loading CSV file...';
+            
+            try {
+                await csvManager.loadCSVData();
+                
+                if (csvManager.isLoaded) {
+                    statusDiv.textContent = `Status: Loaded successfully! (${csvManager.droneData.length} records)`;
+                    resultsDiv.textContent = JSON.stringify(csvManager.droneData.slice(0, 3), null, 2);
+                } else {
+                    statusDiv.textContent = 'Status: Failed to load';
+                    resultsDiv.textContent = 'Failed to load CSV data';
+                }
+            } catch (error) {
+                statusDiv.textContent = 'Status: Error';
+                resultsDiv.textContent = 'Error: ' + error.message;
+            }
+        }
+
+        function testDrone1TP2() {
+            const resultsDiv = document.getElementById('results');
+            
+            if (!csvManager.isLoaded) {
+                resultsDiv.textContent = 'Please load CSV first!';
+                return;
+            }
+            
+            const battery = csvManager.getDroneBattery(1, 2);
+            const data = csvManager.getDroneDataAtTimepoint(1, 2);
+            
+            resultsDiv.textContent = `Drone 1 at TP2:\n\nBattery: ${battery}%\n\nComplete data:\n${JSON.stringify(data, null, 2)}`;
+        }
+
+        function testAllData() {
+            const resultsDiv = document.getElementById('results');
+            
+            if (!csvManager.isLoaded) {
+                resultsDiv.textContent = 'Please load CSV first!';
+                return;
+            }
+            
+            resultsDiv.textContent = JSON.stringify(csvManager.droneData, null, 2);
+        }
+    </script>
+</body>
+</html>

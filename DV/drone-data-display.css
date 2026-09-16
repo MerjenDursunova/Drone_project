@@ -1,0 +1,368 @@
+/**
+ * Beautiful Drone Data Display Styling
+ * Modern, clean, responsive design with smooth animations
+ */
+
+.drone-data-container {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    border-radius: 12px;
+    padding: 20px;
+    color: #ffffff;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    max-height: calc(100vh - 200px);
+    overflow-y: auto;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+.data-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+.data-header h2 {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 600;
+    color: #00d4ff;
+    text-shadow: 0 2px 10px rgba(0, 212, 255, 0.3);
+}
+
+.data-stats {
+    display: flex;
+    gap: 15px;
+}
+
+.stat {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 500;
+    backdrop-filter: blur(10px);
+}
+
+.drone-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* Drone Card */
+.drone-card {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.drone-card:hover {
+    border-color: rgba(0, 212, 255, 0.5);
+    box-shadow: 0 4px 20px rgba(0, 212, 255, 0.2);
+}
+
+.drone-card.modified {
+    border-color: rgba(255, 193, 7, 0.5);
+    background: rgba(255, 193, 7, 0.05);
+}
+
+.drone-header {
+    padding: 15px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.2);
+    transition: background 0.3s ease;
+}
+
+.drone-header:hover {
+    background: rgba(0, 212, 255, 0.1);
+}
+
+.drone-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.drone-icon {
+    font-size: 20px;
+}
+
+.drone-name {
+    font-size: 18px;
+    font-weight: 600;
+    color: #00d4ff;
+}
+
+.modified-badge {
+    background: rgba(255, 193, 7, 0.2);
+    color: #ffc107;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.drone-summary {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 14px;
+}
+
+.expand-icon {
+    transition: transform 0.3s ease;
+}
+
+.drone-card:hover .expand-icon {
+    transform: translateY(2px);
+}
+
+/* Timepoints Container */
+.drone-timepoints {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.5s ease;
+}
+
+.drone-timepoints.expanded {
+    max-height: 5000px;
+}
+
+/* Timepoint Card */
+.timepoint-card {
+    margin: 10px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.timepoint-card:hover {
+    border-color: rgba(0, 212, 255, 0.3);
+    transform: translateX(5px);
+}
+
+.timepoint-card.modified {
+    border-left: 3px solid #ffc107;
+    background: rgba(255, 193, 7, 0.05);
+}
+
+.timepoint-header {
+    padding: 10px 15px;
+    background: rgba(0, 0, 0, 0.2);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.timepoint-label {
+    font-weight: 600;
+    color: #00d4ff;
+    font-size: 14px;
+}
+
+.modified-icon {
+    font-size: 16px;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+.timepoint-data {
+    padding: 15px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 10px;
+}
+
+/* Data Row */
+.data-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 6px;
+    transition: background 0.2s ease;
+}
+
+.data-row:hover {
+    background: rgba(0, 212, 255, 0.1);
+}
+
+.data-label {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.7);
+    font-weight: 500;
+}
+
+.data-value {
+    font-size: 14px;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+/* Battery Levels */
+.battery-value {
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-weight: 700;
+}
+
+.battery-high {
+    background: rgba(76, 175, 80, 0.2);
+    color: #4caf50;
+}
+
+.battery-medium {
+    background: rgba(255, 193, 7, 0.2);
+    color: #ffc107;
+}
+
+.battery-low {
+    background: rgba(255, 152, 0, 0.2);
+    color: #ff9800;
+}
+
+.battery-critical {
+    background: rgba(244, 67, 54, 0.2);
+    color: #f44336;
+    animation: blink 1.5s ease-in-out infinite;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+/* Position Value */
+.position-value {
+    font-family: 'Courier New', monospace;
+    color: #64b5f6;
+}
+
+/* Swarm Badges */
+.swarm-badge {
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.swarm--1 {
+    background: rgba(158, 158, 158, 0.2);
+    color: #9e9e9e;
+}
+
+.swarm-0 {
+    background: rgba(96, 125, 139, 0.2);
+    color: #607d8b;
+}
+
+.swarm-1 {
+    background: rgba(244, 67, 54, 0.2);
+    color: #f44336;
+}
+
+.swarm-2 {
+    background: rgba(33, 150, 243, 0.2);
+    color: #2196f3;
+}
+
+.swarm-3 {
+    background: rgba(76, 175, 80, 0.2);
+    color: #4caf50;
+}
+
+/* Video Status */
+.video-status {
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.video-on {
+    background: rgba(76, 175, 80, 0.2);
+    color: #4caf50;
+}
+
+.video-off {
+    background: rgba(158, 158, 158, 0.2);
+    color: #9e9e9e;
+}
+
+/* Flash animation for changes */
+@keyframes flash {
+    0% { background: rgba(0, 212, 255, 0.4); }
+    100% { background: rgba(0, 0, 0, 0.3); }
+}
+
+.flash-change {
+    animation: flash 2s ease-out;
+}
+
+/* Highlight animation */
+.highlighted {
+    border: 2px solid #00d4ff !important;
+    box-shadow: 0 0 20px rgba(0, 212, 255, 0.5) !important;
+    animation: glow 1.5s ease-in-out 3;
+}
+
+@keyframes glow {
+    0%, 100% { box-shadow: 0 0 20px rgba(0, 212, 255, 0.5); }
+    50% { box-shadow: 0 0 30px rgba(0, 212, 255, 0.8); }
+}
+
+/* Loading state */
+.loading {
+    text-align: center;
+    padding: 40px;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 16px;
+}
+
+/* Scrollbar styling */
+.drone-data-container::-webkit-scrollbar {
+    width: 8px;
+}
+
+.drone-data-container::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+}
+
+.drone-data-container::-webkit-scrollbar-thumb {
+    background: rgba(0, 212, 255, 0.3);
+    border-radius: 10px;
+}
+
+.drone-data-container::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 212, 255, 0.5);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .timepoint-data {
+        grid-template-columns: 1fr;
+    }
+    
+    .data-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+}

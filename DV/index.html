@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <title>Drone Swarm Visualization - A3</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="drone-data-display.css">
+    <!-- Three.js for fallback visualization -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>Drone Swarm Interactive Visualization</h1>
+            <p id="connectionStatus">Connecting to Unity...</p>
+        </header>
+
+
+
+        <div class="main-content">
+            <!-- Left Side: Data Display -->
+            <div id="droneDataDisplay" class="data-display-panel">
+                <!-- Drone data will be rendered here -->
+            </div>
+
+            <!-- Right Side: Unity and Controls -->
+            <div class="unity-panel">
+                <!-- Unity WebGL Canvas -->
+                <div id="unityContainer" class="unity-canvas">
+                    <!-- Fallback visualization -->
+                    <canvas id="webDroneCanvas" style="width: 100%; height: 100%; display: none;"></canvas>
+                    <div id="unityLoading" class="loading-overlay">
+                        <div class="loading-spinner"></div>
+                        <p>Loading Unity Visualization...</p>
+                    </div>
+                </div>
+
+                <!-- Control Panel -->
+                <div class="control-panel">
+                    <!-- Connection Status -->
+                    <div class="connection-status section">
+                        <h3>Connection Status</h3>
+                        <div id="unityStatus" class="status-indicator">
+                            <span class="status-dot"></span>
+                            <span class="status-text">Initializing...</span>
+                        </div>
+                    </div>
+
+                    <!-- Chatbox (no send button; press Enter to send) -->
+                    <div class="chatbox section">
+                        <h3>Chat</h3>
+                        <div id="chatMessages" class="chat-messages"
+                            style="height:200px; overflow:auto; border:1px solid #ccc; padding:8px; background:#fafafa;">
+                        </div>
+                        <input id="chatInput" type="text" placeholder="Type a message and press Enter..."
+                            style="width:100%; box-sizing:border-box; margin-top:8px; padding:6px;" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-polyfill/7.12.1/polyfill.min.js"></script>
+
+    <!-- Unity WebGL Loader -->
+    <script src="Build/webgl.loader.js"></script>
+    <!-- Runtime Data Store - Single Source of Truth -->
+    <script src="runtime-data-store.js"></script>
+    <!-- Drone Data Display -->
+    <script src="drone-data-display.js"></script>
+    <!-- AI Drone Controller -->
+    <script src="ai-drone-controller.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
